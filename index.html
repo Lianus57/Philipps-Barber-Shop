@@ -65,7 +65,28 @@ const $=id=>document.getElementById(id);
 const labels={clipper:"Maschine",scissors:"Schere",comb:"Kamm",razor:"Rasierer"};
 let money=0,rep=0,level=1,index=0,step=0,selected="clipper",mistakes=0,order=[],activeUser=null,owned=[];
 const SHOP_KEY="philipps_barber_shop_items_v1";
-const defaultShop=[{id:"comb-pro",name:"Profi-Kamm",price:70,level:1,desc:"Ein hochwertiger Kamm für präzise Styles."},{id:"gold-scissors",name:"Goldene Schere",price:120,level:2,desc:"Edle Schere für deinen Barber-Alltag."},{id:"wall-decor",name:"Wand-Deko",price:90,level:2,desc:"Mach deinen Salon noch gemütlicher."},{id:"pro-clipper",name:"Profi-Maschine",price:180,level:3,desc:"Ein Upgrade für deine Werkzeug-Sammlung."},{id:"leather-chair",name:"Premium-Ledersessel",price:250,level:4,desc:"Ein luxuriöser Sessel für dein Studio."}];
+const defaultShop=[
+{id:"comb-pro",name:"Profi-Kamm",price:70,level:1,desc:"Ein hochwertiger Kamm für präzise Styles."},
+{id:"gold-scissors",name:"Goldene Schere",price:120,level:2,desc:"Edle Schere für deinen Barber-Alltag."},
+{id:"wall-decor",name:"Wand-Deko",price:90,level:2,desc:"Mach deinen Salon noch gemütlicher."},
+{id:"pro-clipper",name:"Profi-Maschine",price:180,level:3,desc:"Ein Upgrade für deine Werkzeug-Sammlung."},
+{id:"leather-chair",name:"Premium-Ledersessel",price:250,level:4,desc:"Ein luxuriöser Sessel für dein Studio."},
+{id:"neon-sign",name:"Neon-Schild",price:350,level:5,desc:"Ein leuchtendes PHILIPPS-Schild für deinen Salon."},
+{id:"gold-mirror",name:"Designer-Spiegel",price:480,level:6,desc:"Ein großer Spiegel mit goldenem Rahmen."},
+{id:"waiting-sofa",name:"VIP-Wartesofa",price:650,level:7,desc:"Mehr Komfort für deine wartenden Kunden."},
+{id:"premium-razor",name:"Premium-Rasierer",price:850,level:8,desc:"Ein hochwertiges Werkzeug für saubere Konturen."},
+{id:"marble-floor",name:"Marmor-Boden",price:1100,level:9,desc:"Verleihe deinem Studio einen edlen Look."},
+{id:"coffee-bar",name:"Kaffee-Ecke",price:1450,level:10,desc:"Eine kleine Kaffee-Bar für deine Gäste."},
+{id:"wash-station",name:"Waschstation",price:1850,level:11,desc:"Eine professionelle Station zur Haarwäsche."},
+{id:"second-chair",name:"Zweiter Barber-Stuhl",price:2400,level:12,desc:"Ein weiterer Premium-Arbeitsplatz."},
+{id:"luxury-lamps",name:"Designer-Lampen",price:3100,level:13,desc:"Warme Beleuchtung für den ganzen Salon."},
+{id:"sound-system",name:"Soundsystem",price:3900,level:14,desc:"Entspannte Musik im ganzen Barber-Shop."},
+{id:"gold-counter",name:"Goldene Empfangstheke",price:4900,level:15,desc:"Eine luxuriöse Theke für deinen Empfang."},
+{id:"spa-room",name:"VIP-Pflegebereich",price:6200,level:16,desc:"Ein exklusiver Bereich für besondere Kunden."},
+{id:"second-floor",name:"Zweite Etage",price:8000,level:18,desc:"Erweitere deinen Barber-Shop nach oben."},
+{id:"champion-trophy",name:"Barber-Champion-Pokal",price:12000,level:20,desc:"Zeige allen, dass du zur Spitze gehörst."},
+{id:"golden-salon",name:"Goldener Luxus-Salon",price:20000,level:25,desc:"Das ultimative Upgrade für deinen Barber-Shop."}
+];
 function loadShop(){try{const data=JSON.parse(localStorage.getItem(SHOP_KEY)||"null");return Array.isArray(data)?data:defaultShop}catch{return defaultShop}}
 let shop=loadShop(),editingShopId=null;
 const ACCOUNT_KEY="philipps_barber_accounts_v1";
