@@ -103,7 +103,18 @@ const defaultShop=[
 {id:"private-room",name:"Private VIP-Lounge",price:82000,level:43,desc:"Ein eigener exklusiver Bereich für VIP-Kunden."},
 {id:"designer-entrance",name:"Designer-Eingang",price:95000,level:45,desc:"Ein beeindruckender Eingang für deinen Barber-Shop."},
 {id:"golden-tools",name:"Goldenes Werkzeug-Set",price:115000,level:47,desc:"Ein komplettes Set im edlen Gold-Look."},
-{id:"penthouse-salon",name:"Penthouse-Salon",price:140000,level:50,desc:"Das ultimative Luxus-Upgrade für deinen Barber-Shop."}
+{id:"penthouse-salon",name:"Penthouse-Salon",price:140000,level:50,desc:"Das ultimative Luxus-Upgrade für deinen Barber-Shop."},{id:"millionaire-salon",name:"Millionärs-Salon",price:1000000,level:55,desc:"Ein riesiger Luxus-Salon für echte Millionäre."},
+{id:"crystal-palace",name:"Kristall-Palast",price:2500000,level:60,desc:"Ein Salon mit exklusiven Kristall-Details."},
+{id:"royal-barber",name:"Royal Barber Palace",price:5000000,level:65,desc:"Ein königlicher Barber-Palast."},
+{id:"skyline-tower",name:"Skyline-Barber-Tower",price:10000000,level:70,desc:"Dein eigener Barber-Shop-Wolkenkratzer."},
+{id:"diamond-studio",name:"Diamant-Studio",price:25000000,level:75,desc:"Ein luxuriöses Studio mit Diamant-Design."},
+{id:"private-resort",name:"Barber-Resort",price:50000000,level:80,desc:"Ein komplettes Resort rund um deinen Barber-Shop."},
+{id:"city-takeover",name:"Eigene Barber-Stadt",price:100000000,level:85,desc:"Eine ganze Stadt mit deinem Namen."},
+{id:"golden-empire",name:"Goldenes Barber-Imperium",price:250000000,level:90,desc:"Ein riesiges Imperium aus exklusiven Salons."},
+{id:"worldwide-chain",name:"Weltweite Salon-Kette",price:500000000,level:95,desc:"Eröffne Standorte auf der ganzen Welt."},
+{id:"moon-salon",name:"Barber-Shop auf dem Mond",price:1000000000,level:100,desc:"Der außergewöhnlichste Salon überhaupt."},
+{id:"galaxy-empire",name:"Galaktisches Barber-Imperium",price:5000000000,level:110,desc:"Dein Imperium reicht bis in andere Galaxien."},
+{id:"infinity-salon",name:"Infinity-Luxus-Salon",price:10000000000,level:120,desc:"Das ultimative Upgrade für unvorstellbaren Luxus."}
 ];
 function loadShop(){try{const data=JSON.parse(localStorage.getItem(SHOP_KEY)||"null");if(!Array.isArray(data))return [...defaultShop];const merged=defaultShop.map(base=>data.find(saved=>saved.id===base.id)||base);return [...merged,...data.filter(saved=>!defaultShop.some(base=>base.id===saved.id))]}catch{return [...defaultShop]}}
 let shop=loadShop(),editingShopId=null;
