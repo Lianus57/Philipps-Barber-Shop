@@ -95,6 +95,7 @@ const defaultShop=[
 {id:"coffee-bar",name:"Kaffee-Ecke",price:1450,level:10,desc:"Eine kleine Kaffee-Bar für deine Gäste."},
 {id:"wash-station",name:"Waschstation",price:1850,level:11,desc:"Eine professionelle Station zur Haarwäsche."},
 {id:"second-chair",name:"Zweiter Barber-Stuhl",price:2400,level:12,desc:"Ein weiterer Premium-Arbeitsplatz."},
+{id:"staff-barber",name:"Mitarbeiter einstellen",price:12000,level:19,desc:"Stelle einen Barber ein. Er arbeitet sichtbar an deinem zweiten Arbeitsplatz auf der zweiten Etage."},
 {id:"luxury-lamps",name:"Designer-Lampen",price:3100,level:13,desc:"Warme Beleuchtung für den ganzen Salon."},
 {id:"sound-system",name:"Soundsystem",price:3900,level:14,desc:"Entspannte Musik im ganzen Barber-Shop."},
 {id:"gold-counter",name:"Goldene Empfangstheke",price:4900,level:15,desc:"Eine luxuriöse Theke für deinen Empfang."},
@@ -219,11 +220,15 @@ function applyPurchasedUpgrades(){
   for(let i=0;i<18;i++){const vein=new THREE.Mesh(new THREE.BoxGeometry(5.4,.012,.025),veinMat);vein.position.set((i%3-1)*2.05,.004,-3.8+Math.floor(i/3)*1.25);vein.rotation.y=(i%2?.2:-.15);upgradeObjects.add(vein)}
  }
  if(ids.includes("second-floor")){
-  addBlock(0,3.12,-.9,7.7,.2,2.5,0x9b7955);addBlock(0,3.24,-.9,7.5,.035,2.3,0xd9c7a4);
-  addBlock(0,3.55,.28,7.7,.14,.14,0xd7ad61);
-  for(const x of [-3.7,-2.8,-1.9,-1,0,.9,1.8,2.7,3.6])addBlock(x,3.38,.28,.075,.42,.075,0xd7ad61);
-  addBlock(-3.72,3.3,-.9,.18,.32,2.5,0x34271e);addBlock(3.72,3.3,-.9,.18,.32,2.5,0x34271e);
-  addBlock(-3.1,3.38,-1.15,.7,.5,.55,0x76563a);addBlock(3.05,3.38,-1.15,.7,.5,.55,0x76563a);
+  addBlock(0,2.48,-.9,7.7,.2,2.5,0x9b7955);addBlock(0,2.60,-.9,7.5,.035,2.3,0xd9c7a4);
+  addBlock(0,2.91,.28,7.7,.14,.14,0xd7ad61);
+  for(const x of [-3.7,-2.8,-1.9,-1,0,.9,1.8,2.7,3.6])addBlock(x,2.74,.28,.075,.42,.075,0xd7ad61);
+  addBlock(-3.72,2.66,-.9,.18,.32,2.5,0x34271e);addBlock(3.72,2.66,-.9,.18,.32,2.5,0x34271e);
+  addBlock(-3.1,2.74,-1.15,.7,.5,.55,0x76563a);addBlock(3.05,2.74,-1.15,.7,.5,.55,0x76563a);
+  // Zweiter Barber-Arbeitsplatz steht sichtbar auf der oberen Etage.
+  if(ids.includes("second-chair")){addBlock(2.15,3.03,-.75,1.05,.18,.9,0x282c29);addBlock(2.15,3.62,-1.11,1.02,1.15,.18,0x282c29);addBlock(2.15,2.78,-.75,.28,.42,.28,0x9d9a8d);addBlock(2.15,2.58,-.75,.85,.08,.72,0xd7ad61)}
+  // Ein angestellter Barber steht am oberen Arbeitsplatz.
+  if(ids.includes("staff-barber")){addBlock(-1.65,3.30,-.72,.62,.78,.34,0x315c43);addBlock(-1.65,3.88,-.72,.34,.38,.32,0xe6b995);addBlock(-1.65,4.10,-.72,.36,.13,.34,0x382a22);addBlock(-2.05,3.36,-.72,.16,.68,.16,0xe6b995);addBlock(-1.25,3.36,-.72,.16,.68,.16,0xe6b995)}
  }
  if(ids.includes("coffee-bar")){addBlock(3.35,.72,-.55,1.15,.95,.62,0x34271e);addBlock(3.35,1.22,-.55,1.22,.08,.68,0x9a7951);addBlock(3.1,1.48,-.55,.18,.42,.18,0x252525);addBlock(3.52,1.43,-.55,.2,.3,.2,0xd7ad61)}
  if(ids.includes("wash-station")){addBlock(-2.55,.62,-.9,1.05,.48,.75,0x252d2b);const basin=new THREE.Mesh(new THREE.SphereGeometry(.48,24,16),new THREE.MeshStandardMaterial({color:0xd9e1df,metalness:.45,roughness:.2}));basin.scale.set(1,.35,.72);basin.position.set(-2.55,.96,-.9);upgradeObjects.add(basin)}
