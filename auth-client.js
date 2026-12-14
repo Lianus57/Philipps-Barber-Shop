@@ -1,6 +1,6 @@
-import { startRegistration, startAuthentication } from "https://esm.sh/@simplewebauthn/browser@13.2.2";
 const $=id=>document.getElementById(id);
 if(window.PASSKEY_MODE){
+ const { startRegistration, startAuthentication } = await import("https://esm.sh/@simplewebauthn/browser@13.2.2");
  const api=async(url,body)=>{const r=await fetch(url,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined,credentials:"same-origin"});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||"Anfrage fehlgeschlagen.");return data};
  const status=t=>{$("accountStatus").textContent=t};
  $("passkeyRegisterBtn").addEventListener("click",async()=>{const username=$("username").value.trim();if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){status("Bitte einen gültigen Nutzernamen eingeben (3–20 Zeichen).");return}try{status("Passkey wird vorbereitet …");let setupCode;if(username.toLowerCase()==="kng_lianus"){setupCode=prompt("Admin-Einrichtungscode aus den Render-Umgebungsvariablen:");if(!setupCode)return}const options=await api("/api/auth/register/options",{username,setupCode});const response=await startRegistration({optionsJSON:options});const user=await api("/api/auth/register/verify",response);await window.__passkeySetAccount(user);status("Passkey erstellt. Du bist angemeldet.")}catch(e){status(e.message||"Passkey konnte nicht erstellt werden.")}});
