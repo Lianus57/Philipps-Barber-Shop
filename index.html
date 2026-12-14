@@ -87,6 +87,7 @@ makeOrder();updateAccountUI();
 </script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { Reflector } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/objects/Reflector.js';
 const canvas=document.getElementById('barberScene');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
@@ -114,7 +115,15 @@ block(scene,0,3.98,-2.19,8.7,.12,.16,wood);
 block(scene,0,.18,-2.19,8.7,.12,.16,wood);
 // Großer gerahmter Wandspiegel
 block(scene,0,2.55,-2.18,4.9,2.95,.13,darkWood);
-block(scene,0,2.57,-2.095,4.62,2.68,.035,mirrorMat);
+// Echter Echtzeit-Spiegel: rendert die Szene gespiegelt statt nur eine glänzende Fläche zu zeigen.
+const mirror=new Reflector(new THREE.PlaneGeometry(4.62,2.68),{
+ color:0xb8c6c2,
+ textureWidth:Math.min(window.innerWidth*window.devicePixelRatio,2048),
+ textureHeight:Math.min(window.innerHeight*window.devicePixelRatio,2048),
+ clipBias:.003
+});
+mirror.position.set(0,2.57,-2.075);
+scene.add(mirror);
 block(scene,0,3.96,-2.04,4.75,.055,.08,gold);
 for(const x of [-2.3,2.3])block(scene,x,2.55,-2.04,.055,2.85,.08,gold);
 // Regale mit Pflegeprodukten
