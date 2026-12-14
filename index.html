@@ -27,7 +27,8 @@ footer{text-align:center;color:#68736a;font-size:11px;padding:20px}
 <main>
 <section class="intro"><div class="eyebrow">THE BARBER EXPERIENCE</div><h1>Dein Shop. Dein Style.</h1><p>Mach deine Kunden glücklich und werde zum besten Barber der Stadt.</p></section>
 
-<section class="panel locker"><div class="locker-head"><div><h2 style="margin:0 0 5px">🗄️ Dein Spind</h2><p class="hint" style="margin:0">Zieh deine Barber-Arbeitskleidung direkt an. Der Spind öffnet sofort – ohne Wartezeit.</p></div><span class="badge" style="color:var(--gold);font-weight:800">SOFORT OFFEN</span></div><div class="locker-grid" id="lockerGrid"><p class="hint">Melde dich an, um deine gekauften Gegenstände zu sehen.</p></div><p class="hint" id="lockerStatus" aria-live="polite">Hier erscheinen nur deine gekauften Shop-Gegenstände.</p></section>\n<div class="game">
+<section class="panel locker"><div class="locker-head"><div><h2 style="margin:0 0 5px">🗄️ Dein Spind</h2><p class="hint" style="margin:0">Zieh deine Barber-Arbeitskleidung direkt an. Der Spind öffnet sofort – ohne Wartezeit.</p></div><span class="badge" style="color:var(--gold);font-weight:800">SOFORT OFFEN</span></div><div class="locker-grid" id="lockerGrid"><p class="hint">Melde dich an, um deine gekauften Gegenstände zu sehen.</p></div><p class="hint" id="lockerStatus" aria-live="polite">Hier erscheinen nur deine gekauften Shop-Gegenstände.</p></section>
+<div class="game">
 <section class="panel">
 <h2>💈 Dein Barber-Stuhl</h2>
 <div class="chair-area"><div class="mirror"></div><canvas class="scene3d" id="barberScene" aria-label="3D-Barbershop mit Friseur und Kunde"></canvas><div class="scene-label">3D BARBER STUDIO · Ziehen zum Drehen</div><div class="customer" id="customer"><div class="avatar" id="avatar">💇🏻‍♂️</div><div class="customer-name" id="customerName">Max wartet auf dich</div><div class="request" id="request">Wunsch: Fresh Fade</div></div></div>
@@ -329,7 +330,10 @@ function person({x=0,barber=false,skinColor=0xf0c6a5,hairColor=0x382a22,shirtCol
  }
  return g;
 }
-const barber=person({x:-1.05,barber:true,hairColor:0xc99a42,shirtColor:0x202723});\nconst uniformColors={classic:0x202723,green:0x315c43,blue:0x294b70,burgundy:0x713b43};\nfunction applyLockerUniform(){barber.traverse(o=>{if(o.userData.barberUniform)o.material.color.setHex(uniformColors[lockerUniform]||uniformColors.classic)})}\napplyLockerUniform();
+const barber=person({x:-1.05,barber:true,hairColor:0xc99a42,shirtColor:0x202723});
+const uniformColors={classic:0x202723,green:0x315c43,blue:0x294b70,burgundy:0x713b43};
+function applyLockerUniform(){barber.traverse(o=>{if(o.userData.barberUniform)o.material.color.setHex(uniformColors[lockerUniform]||uniformColors.classic)})}
+applyLockerUniform();
 const chair=new THREE.Group();chair.position.set(1.05,0,0);scene.add(chair);
 const seat=new THREE.Mesh(new THREE.BoxGeometry(1.05,.18,.9),chairMat);seat.position.set(0,.82,0);seat.castShadow=true;chair.add(seat);
 const back=new THREE.Mesh(new THREE.BoxGeometry(1.02,1.25,.18),chairMat);back.position.set(0,1.45,-.36);back.castShadow=true;chair.add(back);
