@@ -238,6 +238,36 @@ function applyPurchasedUpgrades(){
  if(ids.includes("spa-room")){addBlock(2.75,.65,-1.15,1.5,.15,1.3,0x9d7839);addBlock(2.75,1.02,-1.15,1.25,.55,.95,0x405348)}
  if(ids.includes("sound-system")){addBlock(-4,.85,-1.5,.3,1.3,.35,0x171b1b);addBlock(4,.85,-1.5,.3,1.3,.35,0x171b1b)}
  if(ids.includes("golden-salon")){addBlock(0,.02,0,9,.035,8,0xd7ad61,.25);addBlock(0,4.1,-2.12,3,.18,.12,0xe6c66e)}
+ if(ids.includes("comb-pro")){addBlock(-3.35,1.25,-1.85,.72,.08,.12,0x8c6239);for(let i=0;i<9;i++)addBlock(-3.68+i*.08,1.18,-1.85,.025,.12,.1,0xe5d1a2)}
+ if(ids.includes("gold-scissors")){addBlock(-2.75,1.35,-1.8,.72,.035,.035,0xd7dce0,.2);addBlock(-2.75,1.35,-1.8,.035,.72,.035,0xd7dce0,.2)}
+ if(ids.includes("pro-clipper")){addBlock(-3.45,.95,-1.65,.3,.45,.18,0x20272a);addBlock(-3.45,1.2,-1.65,.22,.08,.2,0xd7ad61)}
+ if(ids.includes("leather-chair")){addBlock(0,.52,.45,1.45,.28,1.25,0x3b211c);addBlock(0,1.05,-.08,1.4,.95,.25,0x4b2922);addBlock(0,.3,.45,.14,.3,.14,0xd7ad61)}
+ if(ids.includes("premium-razor")){addBlock(3.1,1.12,-1.75,.48,.12,.09,0xb7c0c5,.2);addBlock(3.1,1.25,-1.75,.12,.28,.09,0x252a2d)}
+ if(ids.includes("premium-counter")){addBlock(-3.15,.62,2.15,2.05,1.12,.9,0xddd8cd);addBlock(-3.15,1.22,2.15,2.12,.12,.96,0x9e8d70)}
+ if(ids.includes("barber-tv")){addBlock(0,2.8,-2.05,2.15,1.18,.12,0x111820);addBlock(0,2.8,-1.97,1.9,.92,.025,0x28536b,.2)}
+ if(ids.includes("plant-set")){for(const x of [-4.25,4.25]){addBlock(x,.25,1.7,.48,.42,.48,0x75513b);const plant=new THREE.Mesh(new THREE.SphereGeometry(.38,16,12),new THREE.MeshStandardMaterial({color:0x32734b,roughness:.8}));plant.position.set(x,.75,1.7);plant.scale.set(.8,1.5,.8);upgradeObjects.add(plant)}}
+ if(ids.includes("led-ceiling")){for(const x of [-3,-1.5,0,1.5,3]){addBlock(x,4.35,-.8,.9,.035,.08,0x55cfff,.25)}}
+ if(ids.includes("black-gold-theme")){addBlock(0,4.15,-2.15,8.5,.16,.12,0x171717);addBlock(-4.15,2.4,-1.95,.12,3.2,.12,0xd7ad61);addBlock(4.15,2.4,-1.95,.12,3.2,.12,0xd7ad61)}
+ if(ids.includes("massage-chair")){addBlock(3.25,.5,1.55,1.5,.3,1.05,0x303b45);addBlock(3.25,.95,1.1,1.35,.8,.25,0x46525e)}
+ if(ids.includes("deluxe-wash")){addBlock(-2.55,.65,-.9,1.35,.55,.95,0x171f24);addBlock(-2.55,1,-.9,1.05,.2,.72,0xdce5e8,.2)}
+ if(ids.includes("barber-fridge")){addBlock(4.05,1,-.7,.72,1.8,.72,0xd8e1e4,.25);addBlock(4.05,1,-.3,.76,.045,.045,0x39464b)}
+ if(ids.includes("private-room")){addBlock(2.85,.12,-1.15,2.25,.08,2.15,0x8b704e);addBlock(2.85,1.1,-2.1,2.25,2.1,.12,0x303b35);addBlock(2.85,.7,-1.75,1.1,.45,.5,0x76563a)}
+ if(ids.includes("designer-entrance")){addBlock(0,2.2,3.85,3.1,3.9,.22,0xd7ad61);addBlock(0,2.2,4,2.75,3.55,.08,0x25372f)}
+ if(ids.includes("golden-tools")){for(let i=0;i<4;i++){addBlock(-3.6+i*.24,1.1,-1.7,.12,.65,.12,0xd7ad61,.2)}}
+ if(ids.includes("penthouse-salon")){addBlock(0,4.45,-.5,8.5,.12,5.5,0x344c65);addBlock(0,4.52,-.5,7.8,.035,5,0xd7ad61)}
+ if(ids.includes("millionaire-salon")){addBlock(-4.2,2.4,0,.14,4.2,7.5,0xd7ad61);addBlock(4.2,2.4,0,.14,4.2,7.5,0xd7ad61);addBlock(0,4.35,-1.9,8.4,.16,.16,0xe6c66e)}
+ if(ids.includes("crystal-palace")){for(const x of [-3.6,-1.8,0,1.8,3.6]){const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.42),new THREE.MeshStandardMaterial({color:0x8eeaff,metalness:.25,roughness:.15,emissive:0x164b66}));crystal.position.set(x,3.25,-1.6);upgradeObjects.add(crystal)}}
+ if(ids.includes("royal-barber")){addBlock(0,.08,0,9,.06,8,0x8d1d2b);addBlock(0,3.9,-2.1,5,.22,.18,0xf0cf78)}
+ if(ids.includes("skyline-tower")){for(let i=0;i<5;i++){addBlock(-3.7+i*1.85,2.2,-1.8,.85,3.7,.16,0x263e58);addBlock(-3.7+i*1.85,2.2,-1.68,.7,3.4,.035,0x68bde0,.2)}}
+ if(ids.includes("diamond-studio")){for(const x of [-3.7,3.7]){const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.7),new THREE.MeshStandardMaterial({color:0x9beaff,metalness:.5,roughness:.12}));gem.position.set(x,2.5,-1.5);upgradeObjects.add(gem)}}
+ if(ids.includes("private-resort")){addBlock(0,.12,0,9,.08,8,0x7cae8c);addBlock(3.4,.5,1.8,2.2,.5,1.5,0x4e8dba)}
+ if(ids.includes("city-takeover")){for(let i=0;i<7;i++){const h=1.5+(i%3)*.65;addBlock(-3.6+i*1.2,h/2,-1.5,.85,h,.8,0x65788d)}}
+ if(ids.includes("golden-empire")){addBlock(0,4.5,-.5,8.8,.18,6,0xc9a34d);for(const x of [-3.8,3.8])addBlock(x,2.3,-.5,.22,4.5,.22,0xc9a34d)}
+ if(ids.includes("worldwide-chain")){for(let i=0;i<5;i++){addBlock(-3.8+i*1.9,1.2,-1.8,1.1,2.1,.12,0x263b32);addBlock(-3.8+i*1.9,2.35,-1.8,1.05,.12,.15,0xd7ad61)}}
+ if(ids.includes("moon-salon")){const moon=new THREE.Mesh(new THREE.SphereGeometry(1.05,24,16),new THREE.MeshStandardMaterial({color:0xbfc8d2,roughness:.9}));moon.position.set(3.4,2.7,-1.7);upgradeObjects.add(moon)}
+ if(ids.includes("galaxy-empire")){const galaxy=new THREE.Mesh(new THREE.TorusGeometry(1.05,.08,12,48),new THREE.MeshStandardMaterial({color:0x8c75df,emissive:0x35205e}));galaxy.position.set(-3.2,2.7,-1.7);upgradeObjects.add(galaxy)}
+ if(ids.includes("infinity-salon")){for(let i=0;i<8;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.35+i*.09,.025,8,48),new THREE.MeshStandardMaterial({color:0x65dfff,emissive:0x155577}));ring.position.set(0,2.5,-1.65);upgradeObjects.add(ring)}}
+
 }
 applyPurchasedUpgrades();window.addEventListener("barber-upgrades-changed",applyPurchasedUpgrades);
 const camera=new THREE.PerspectiveCamera(38,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,2.55,10.2);camera.lookAt(0,1.35,0);
