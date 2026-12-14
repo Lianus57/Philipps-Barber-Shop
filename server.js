@@ -1,6 +1,7 @@
 import express from "express";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
+import { timingSafeEqual } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,7 +16,7 @@ app.post("/api/operator/verify",operatorLimit,(req,res)=>{
  if(!OPERATOR_KEY)return res.status(503).json({error:"OPERATOR_KEY fehlt in Render Environment."});
  const supplied=String(req.get("x-operator-key")||"");
  const a=Buffer.from(supplied),b=Buffer.from(OPERATOR_KEY);
- if(a.length!==b.length||!a.length||!require("node:crypto").timingSafeEqual(a,b))return res.status(403).json({error:"OPERATOR_KEY ist falsch."});
+ if(a.length!==b.length||!a.length||!timingSafeEqual(a,b))return res.status(403).json({error:"OPERATOR_KEY ist falsch."});
  res.json({ok:true});
 });
 app.get("/",(_req,res)=>res.sendFile(path.join(__dirname,"index.html")));
