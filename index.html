@@ -85,6 +85,9 @@ function finish(){const earned=Math.max(15,50-mistakes*10)+level*5;money+=earned
 $("continue").addEventListener("click",()=>{$("modal").classList.remove("show");index++;showCustomer()});
 makeOrder();updateAccountUI();
 </script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { Reflector } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/objects/Reflector.js';
@@ -118,7 +121,7 @@ for(const side of [-1,1]){
  for(let z=-1.65;z<2.1;z+=1.15){
   block(scene,side*4.43,2.05,z,.035,2.55,.72,studioWood);
   block(scene,side*4.39,2.05,z,.045,2.42,.59,studioDarkWood);
-  block(scene,side*4.36,2.05,z,.05,2.28,.45,wallMat);
+  block(scene,side*4.36,2.05,z,.05,2.28,.45,wallSide);
  }
 }
 // Empfangsbereich vorne links mit Ablage und Kasse
