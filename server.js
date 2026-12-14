@@ -122,7 +122,7 @@ app.post("/api/game/save",requireSession,async(req,res,next)=>{try{const save=re
 app.post("/api/game/import",requireSession,async(req,res,next)=>{try{const {format,username,save}=req.body||{};if(format!=="philipps-barber-legacy-v1"||String(username||"").toLowerCase()!==req.user.username.toLowerCase()||!save||typeof save!=="object"||Array.isArray(save))return res.status(400).json({error:"Die Exportdatei passt nicht zu diesem Konto."});await pool.query("UPDATE barber_users SET game_save=$1 WHERE id=$2",[JSON.stringify(save),req.user.id]);res.json({ok:true,save})}catch(e){next(e)}});
 app.get("/",async(_req,res,next)=>{try{const page=await readFile(path.join(__dirname,"index.html"),"utf8");res.type("html").send(page.replace("window.PASSKEY_MODE = false;","window.PASSKEY_MODE = true;"))}catch(e){next(e)}});
 app.use("/images",express.static(path.join(__dirname,"images"),{index:false,fallthrough:false}));
-app.get("/auth-client.js",express.static(path.join(__dirname,"auth-client.js"),{fallthrough:false}));
+app.get("/auth-client.js",(_req,res)=>res.sendFile(path.join(__dirname,"auth-client.js")));
 app.use((err,_req,res,_next)=>{console.error(err);res.status(500).json({error:"Serverfehler. Bitte später erneut versuchen."})});
 const port=process.env.PORT||10000;
 initDb().then(()=>app.listen(port,"0.0.0.0",()=>console.log("Philipps Barber Shop Passkeys läuft auf "+port))).catch(e=>{console.error("Datenbank-Start fehlgeschlagen:",e);process.exit(1)});
