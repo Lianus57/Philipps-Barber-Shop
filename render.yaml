@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: philipps-barber-shop-passkeys
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_SETUP_SECRET
+        generateValue: true
+      - key: RP_ID
+        value: philipps-barber-shop-passkeys.onrender.com
+      - key: APP_ORIGIN
+        value: https://philipps-barber-shop-passkeys.onrender.com
