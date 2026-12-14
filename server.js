@@ -57,6 +57,7 @@ async function initDb(){
  );
  CREATE INDEX IF NOT EXISTS barber_challenges_expiry ON barber_challenges(expires_at);
  `);
+ await pool.query("ALTER TABLE barber_users ADD COLUMN IF NOT EXISTS password_hash TEXT");
 }
 function validName(name){return typeof name==="string"&&/^[a-zA-Z0-9_]{3,20}$/.test(name)}
 async function storeChallenge({challenge,type,username=null,userId=null,isAdmin=false}){
@@ -156,5 +157,6 @@ app.get("/",async(_req,res,next)=>{try{const page=await readFile(path.join(__dir
 app.use("/images",express.static(path.join(__dirname,"images"),{index:false,fallthrough:false}));
 app.get("/auth-client.js",(_req,res)=>res.sendFile(path.join(__dirname,"auth-client.js")));
 app.use((err,_req,res,_next)=>{console.error(err);res.status(500).json({error:"Serverfehler. Bitte später erneut versuchen."})});
+await initDb();
 const port=process.env.PORT||10000;
-app.listen(port,"0.0.0.0",()=>console.log("Philipps Barber Shop läuft ohne Passkeys auf "+port));
+app.listen(port,"0.0.0.0",()=>console.log("Philipps Barber Shop läuft mit Passwort-Anmeldung auf "+port));
