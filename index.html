@@ -106,17 +106,19 @@ function person({x=0,barber=false,skinColor=0xf0c6a5,hairColor=0x382a22,shirtCol
  ball(g,0,1.18,0,.43,.48,.25,top);
  // Hals und Kopf
  ball(g,0,1.62,0,.13,.2,.13,sk);
- const head=ball(g,0,2.12,0,.39,.49,.34,sk);\n if(barber){new THREE.TextureLoader().load('images/barber-face.jpg',texture=>{texture.colorSpace=THREE.SRGBColorSpace;head.material=new THREE.MeshStandardMaterial({map:texture,roughness:.95});});}
+ const head=ball(g,0,2.12,0,.39,.49,.34,sk);
+ if(barber){new THREE.TextureLoader().load('images/barber-face.jpg',texture=>{texture.colorSpace=THREE.SRGBColorSpace;const portrait=new THREE.Mesh(new THREE.PlaneGeometry(.76,1.03),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}));portrait.position.set(0,2.12,.345);g.add(portrait);});}
  // Ohren
  ball(g,-.39,2.12,0,.09,.14,.08,sk);ball(g,.39,2.12,0,.09,.14,.08,sk);
  // Haare: Kappe und einzelne lockige Strähnen, beim Barber blond und leicht wellig
+ if(!barber){
  ball(g,0,2.48,-.01,.405,.25,.35,hr);
  for(let i=0;i<11;i++){const a=(i/11)*Math.PI*2;ball(g,Math.cos(a)*.29,2.48+Math.sin(i*2.1)*.055,Math.sin(a)*.23,.12,.16,.12,hr)}
- if(barber){for(let i=0;i<6;i++)ball(g,-.25+i*.1,2.55+Math.sin(i*1.5)*.045,.22,.105,.17,.11,hr)}
- else{ball(g,0,2.53,.1,.31,.16,.24,hr)}
+ ball(g,0,2.53,.1,.31,.16,.24,hr);
  // Augen, Brauen, Nase, Mund
  for(const s of [-1,1]){ball(g,s*.145,2.19,.292,.065,.045,.025,white);ball(g,s*.145,2.19,.317,.026,.032,.014,eye);ball(g,s*.145,2.27,.3,.075,.018,.025,hr)}
  ball(g,0,2.04,.34,.065,.1,.065,sk);ball(g,0,1.91,.315,.12,.025,.025,mat(0x985e55));
+ }
  // Arme
  limb(g,[-.38,1.42,0],[-.58,.95,.18],.12,.09,sk);limb(g,[.38,1.42,0],[.58,.95,.18],.12,.09,sk);
  ball(g,-.58,.93,.18,.1,.12,.1,sk);ball(g,.58,.93,.18,.1,.12,.1,sk);
