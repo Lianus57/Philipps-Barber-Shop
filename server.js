@@ -2,7 +2,9 @@ import express from "express";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import pg from "pg";
-import { randomUUID } from "node:crypto";
+import { randomUUID, randomBytes, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
+const scrypt=promisify(scryptCallback);
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,6 +27,10 @@ const secret=new TextEncoder().encode(process.env.SESSION_SECRET);
 const rpID=process.env.RP_ID||"philipps-barber-shop-passkeys.onrender.com";
 const origin=process.env.APP_ORIGIN||`https://${rpID}`;
 const ADMIN_SETUP_SECRET=process.env.ADMIN_SETUP_SECRET||"";
+const OPERATOR_KEY=process.env.OPERATOR_KEY||"";
+if(!OPERATOR_KEY) console.warn("OPERATOR_KEY fehlt: Passwort-Wiederherstellung ist deaktiviert.");
+async function hashPassword(password){const salt=randomBytes(16);const derived=await scrypt(password,salt,64);return salt.toString("hex")+":"+Buffer.from(derived).toString("hex")}
+async function verifyPassword(password,stored){if(typeof stored!=="string"||!stored.includes(":"))return false;const [saltHex,hashHex]=stored.split(":");try{const expected=Buffer.from(hashHex,"hex"),actual=Buffer.from(await scrypt(password,Buffer.from(saltHex,"hex"),expected.length));return expected.length===actual.length&&timingSafeEqual(expected,actual)}catch{return false}}
 const COOKIE="barber_session",PENDING="barber_pending";
 const cookieOptions="Path=/; HttpOnly; Secure; SameSite=Lax";
 const parseCookies=req=>Object.fromEntries((req.headers.cookie||"").split(";").map(v=>v.trim()).filter(Boolean).map(v=>{const i=v.indexOf("=");return [v.slice(0,i),decodeURIComponent(v.slice(i+1))]}));
@@ -38,7 +44,7 @@ async function initDb(){
  await pool.query(`
  CREATE TABLE IF NOT EXISTS barber_users(
   id UUID PRIMARY KEY, username TEXT NOT NULL, username_key TEXT NOT NULL UNIQUE,
-  is_admin BOOLEAN NOT NULL DEFAULT FALSE, game_save JSONB, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  is_admin BOOLEAN NOT NULL DEFAULT FALSE, game_save JSONB, password_hash TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
  );
  CREATE TABLE IF NOT EXISTS barber_passkeys(
   credential_id TEXT PRIMARY KEY, user_id UUID NOT NULL REFERENCES barber_users(id) ON DELETE CASCADE,
@@ -61,6 +67,31 @@ async function loginResponse(res,user){const token=await sign({sub:user.id});set
 const authLimit=rateLimit({windowMs:15*60*1000,limit:30,standardHeaders:true,legacyHeaders:false});
 app.use("/api/auth",authLimit);
 app.get("/api/health",(_req,res)=>res.json({ok:true,service:"philipps-barber-shop-passkeys"}));
+app.post("/api/operator/reset-admin-password",async(req,res,next)=>{
+ try{
+  if(!OPERATOR_KEY)return res.status(503).json({error:"OPERATOR_KEY ist in Render noch nicht eingerichtet."});
+  const supplied=String(req.get("x-operator-key")||"");
+  const a=Buffer.from(supplied),b=Buffer.from(OPERATOR_KEY);
+  if(a.length!==b.length||!timingSafeEqual(a,b))return res.status(403).json({error:"Operator-Key ist falsch."});
+  const password=req.body?.newPassword;
+  if(typeof password!=="string"||password.length<8||password.length>128)return res.status(400).json({error:"Das neue Passwort muss 8 bis 128 Zeichen lang sein."});
+  const hash=await hashPassword(password);
+  const result=await pool.query("UPDATE barber_users SET password_hash=$1 WHERE username_key='kng_lianus' RETURNING id,username,is_admin",[hash]);
+  if(!result.rowCount)return res.status(404).json({error:"Das Admin-Konto KNG_Lianus existiert in der Server-Datenbank nicht. Der Spielstand wurde nicht verändert."});
+  await pool.query("DELETE FROM barber_passkeys WHERE user_id=$1",[result.rows[0].id]);
+  res.json({ok:true,message:"Admin-Passwort gesetzt. Alte Passkeys wurden deaktiviert; der Spielstand blieb erhalten."});
+ }catch(e){next(e)}
+});
+app.post("/api/auth/password/login",async(req,res,next)=>{
+ try{
+  const username=String(req.body?.username||"").trim(),password=req.body?.password;
+  if(!validName(username)||typeof password!=="string")return res.status(400).json({error:"Nutzername und Passwort eingeben."});
+  const q=await pool.query("SELECT id,username,is_admin,game_save,password_hash FROM barber_users WHERE username_key=$1",[username.toLowerCase()]);
+  if(!q.rowCount||!await verifyPassword(password,q.rows[0].password_hash))return res.status(401).json({error:"Nutzername oder Passwort stimmt nicht."});
+  const user=q.rows[0];res.json(await loginResponse(res,user));
+ }catch(e){next(e)}
+});
+
 
 app.post("/api/auth/register/options",async(req,res,next)=>{
  try{
