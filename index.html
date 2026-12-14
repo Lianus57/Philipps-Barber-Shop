@@ -39,7 +39,7 @@ footer{text-align:center;color:#68736a;font-size:11px;padding:20px}
 <button class="tool" data-tool="razor"><span>🪒</span><small>Rasierer</small></button>
 </div>
 <div class="actions"><button class="btn primary" id="action">✂️ Schnitt ausführen</button><button class="btn secondary" id="next" disabled>Weiter →</button></div>
-<p class="hint" id="hint">Wähle das passende Werkzeug für den Kundenwunsch und führe den Schnitt aus.</p>
+<p class="hint" id="hint">Der Barber geht zum Kunden. Wähle ein Werkzeug und ziehe es mit gedrückter Maustaste oder dem Finger direkt über die Haare.</p>
 </section>
 <aside class="side">
 <section class="panel"><h2>📋 Kunden-Warteschlange</h2><div class="queue" id="queue"></div></section>
@@ -77,7 +77,7 @@ function showCustomer(){if(index>=order.length){order=[...customers].sort(()=>Ma
 const c=order[index];step=0;mistakes=0;$("avatar").textContent=c.emoji;$("customerName").textContent=c.name+" ist im Stuhl";$("request").textContent="Wunsch: "+c.style;$("next").disabled=true;$("action").disabled=false;$("hint").textContent="Für diesen Style brauchst du: "+c.steps.map(x=>labels[x]).join(" → ");updateProgress();renderQueue();saveGame()}
 function updateProgress(){$("progressText").textContent=step+" / 4";$("bar").style.width=(step/4*100)+"%"}
 function renderQueue(){$("queue").innerHTML=order.slice(index,index+3).map((c,i)=>'<div class="queue-person '+(i===0?'current':'')+'"><div style="font-size:25px">'+c.emoji+'</div><b>'+c.name+'</b><small>'+(i===0?'Jetzt dran':'Wartet')+'</small></div>').join("")}
-document.querySelectorAll(".tool").forEach(btn=>btn.addEventListener("click",()=>{selected=btn.dataset.tool;document.querySelectorAll(".tool").forEach(b=>b.classList.toggle("active",b===btn));$("hint").textContent=labels[selected]+" ausgewählt. Jetzt den nächsten Arbeitsschritt ausführen."}));
+document.querySelectorAll(".tool").forEach(btn=>btn.addEventListener("click",()=>{selected=btn.dataset.tool;document.querySelectorAll(".tool").forEach(b=>b.classList.toggle("active",b===btn));if(window.barberSelectTool)window.barberSelectTool(selected);$("hint").textContent=labels[selected]+" ausgewählt. Halte den Mauszeiger auf dem 3D-Bild gedrückt und ziehe das Werkzeug selbst über die Haare."}));
 $("action").addEventListener("click",()=>{const c=order[index];if(window.barberUseTool)window.barberUseTool(selected);if(selected===c.steps[step]){step++;$("log").innerHTML='<strong>Sauber!</strong> '+labels[selected]+' richtig eingesetzt.';$("hint").textContent=step===4?"Perfekt! Dein Kunde ist fertig.":"Guter Schritt! Wähle das nächste passende Werkzeug."}else{mistakes++;$("log").innerHTML='<strong>Ups!</strong> Das war nicht das passende Werkzeug. Versuch es nochmal.';$("hint").textContent="Tipp: Überlege, welches Werkzeug als Nächstes gebraucht wird."}
 updateProgress();saveGame();if(step===4){$("action").disabled=true;$("next").disabled=false;$("hint").textContent="Geschafft! Klicke auf „Weiter“, um dein Ergebnis zu sehen."}});
 $("next").addEventListener("click",finish);
@@ -282,25 +282,48 @@ const toolModels={};
  toolModels.razor=g;
 }
 Object.entries(toolModels).forEach(([name,g])=>{g.visible=false;handTool.add(g)});
-let toolMotion=0,toolName="clipper";
-window.barberUseTool=(name)=>{
- toolName=name;toolMotion=1;
+let toolName="clipper",draggingTool=false,toolActive=false;
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),toolPlane=new THREE.Plane(new THREE.Vector3(0,0,1),-.78),hit=new THREE.Vector3();
+function placeTool(e){
+ const rect=canvas.getBoundingClientRect();
+ pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+ pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+ if(raycaster.ray.intersectPlane(toolPlane,hit)){
+  const model=toolModels[toolName];
+  model.position.set(THREE.MathUtils.clamp(hit.x,.55,1.8),THREE.MathUtils.clamp(hit.y,1.9,3.05),.78);
+  model.rotation.set(-.25,0,-.35+(hit.x-1.05)*.3);
+ }
+}
+window.barberSelectTool=(name)=>{
+ toolName=name;toolActive=true;draggingTool=false;
  Object.entries(toolModels).forEach(([key,g])=>g.visible=key===name);
  const model=toolModels[name];
- if(model){model.position.set(1.0,2.65,.55);model.rotation.set(-.3,0,-.35)}
+ if(model){model.position.set(1.05,2.55,.78);model.rotation.set(-.25,0,-.35)}
 };
+window.barberUseTool=(name)=>window.barberSelectTool(name);
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(canvas);
-let down=false,lastX=0,rotation=0;
-canvas.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!down)return;rotation+=(e.clientX-lastX)*.009;lastX=e.clientX;scene.rotation.y=rotation});
-canvas.addEventListener('pointerup',()=>down=false);canvas.addEventListener('pointercancel',()=>down=false);
+canvas.style.cursor="grab";
+canvas.addEventListener('pointerdown',e=>{
+ if(!toolActive)return;
+ draggingTool=true;canvas.style.cursor="grabbing";
+ canvas.setPointerCapture(e.pointerId);placeTool(e);
+});
+canvas.addEventListener('pointermove',e=>{if(draggingTool)placeTool(e)});
+function stopDrag(){draggingTool=false;canvas.style.cursor="grab"}
+canvas.addEventListener('pointerup',stopDrag);canvas.addEventListener('pointercancel',stopDrag);
 const palette=[{skin:0xe6b995,hair:0x382a22,shirt:0x52645a},{skin:0x9b6246,hair:0x211b19,shirt:0x4a5368},{skin:0xf0c6a5,hair:0x9b6334,shirt:0x76513d},{skin:0xc78d68,hair:0x24201e,shirt:0x596d55}];
 let variant=0;
 const observer=new MutationObserver(()=>{variant++;const p=palette[variant%palette.length];scene.remove(customer);customer=person({x:1.05,seated:true,skinColor:p.skin,hairColor:p.hair,shirtColor:p.shirt});customer.position.z=.04});
 const nameEl=document.getElementById('customerName');if(nameEl)observer.observe(nameEl,{childList:true,characterData:true,subtree:true});
-function animate(t){requestAnimationFrame(animate);barber.position.y=Math.sin(t*.0015)*.018;customer.rotation.y=Math.sin(t*.0012)*.025;
- if(toolMotion>0){const model=toolModels[toolName];const phase=1-toolMotion;model.position.x=1.0+Math.sin(phase*Math.PI*2)*.12;model.position.y=2.5+Math.sin(phase*Math.PI)*.17;model.position.z=.55+Math.sin(phase*Math.PI*3)*.035;model.rotation.z=-.35+Math.sin(phase*Math.PI*4)*.22;toolMotion-=.018;if(toolMotion<=0)model.visible=false;}
+const barberStartX=-1.05,barberWorkX=.05,barberStartZ=0,barberWorkZ=.48;
+function animate(t){requestAnimationFrame(animate);
+ const targetX=barberWorkX,targetZ=barberWorkZ;
+ barber.position.x=THREE.MathUtils.damp(barber.position.x,targetX,2.8,1/60);
+ barber.position.z=THREE.MathUtils.damp(barber.position.z,targetZ,2.8,1/60);
+ barber.rotation.y=THREE.MathUtils.damp(barber.rotation.y,.72,2.8,1/60);
+ barber.position.y=Math.sin(t*.0015)*.018;customer.rotation.y=Math.sin(t*.0012)*.025;
  renderer.render(scene,camera)}animate(0);
 </script>
 </body></html>
