@@ -87,7 +87,7 @@ const defaultShop=[
 {id:"champion-trophy",name:"Barber-Champion-Pokal",price:12000,level:20,desc:"Zeige allen, dass du zur Spitze gehörst."},
 {id:"golden-salon",name:"Goldener Luxus-Salon",price:20000,level:25,desc:"Das ultimative Upgrade für deinen Barber-Shop."}
 ];
-function loadShop(){try{const data=JSON.parse(localStorage.getItem(SHOP_KEY)||"null");return Array.isArray(data)?data:defaultShop}catch{return defaultShop}}
+function loadShop(){try{const data=JSON.parse(localStorage.getItem(SHOP_KEY)||"null");if(!Array.isArray(data))return [...defaultShop];const merged=defaultShop.map(base=>data.find(saved=>saved.id===base.id)||base);return [...merged,...data.filter(saved=>!defaultShop.some(base=>base.id===saved.id))]}catch{return [...defaultShop]}}
 let shop=loadShop(),editingShopId=null;
 const ACCOUNT_KEY="philipps_barber_accounts_v1";
 function accounts(){try{return JSON.parse(localStorage.getItem(ACCOUNT_KEY)||"{}")}catch{return {}}}
