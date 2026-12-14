@@ -92,7 +92,18 @@ const defaultShop=[
 {id:"spa-room",name:"VIP-Pflegebereich",price:6200,level:16,desc:"Ein exklusiver Bereich für besondere Kunden."},
 {id:"second-floor",name:"Zweite Etage",price:8000,level:18,desc:"Erweitere deinen Barber-Shop nach oben."},
 {id:"champion-trophy",name:"Barber-Champion-Pokal",price:12000,level:20,desc:"Zeige allen, dass du zur Spitze gehörst."},
-{id:"golden-salon",name:"Goldener Luxus-Salon",price:20000,level:25,desc:"Das ultimative Upgrade für deinen Barber-Shop."}
+{id:"golden-salon",name:"Goldener Luxus-Salon",price:20000,level:25,desc:"Das ultimative Upgrade für deinen Barber-Shop."},{id:"premium-counter",name:"Marmor-Empfang",price:24000,level:27,desc:"Eine elegante Empfangstheke aus hellem Marmor."},
+{id:"barber-tv",name:"Studio-TV",price:28000,level:29,desc:"Ein großer Bildschirm für den Wartebereich."},
+{id:"plant-set",name:"Exklusive Pflanzen",price:32000,level:31,desc:"Mehr Grün und Stil für deinen Salon."},
+{id:"led-ceiling",name:"LED-Decke",price:38000,level:33,desc:"Moderne Beleuchtung mit wechselnden Lichteffekten."},
+{id:"black-gold-theme",name:"Black-Gold Design",price:45000,level:35,desc:"Ein exklusives Schwarz-Gold-Konzept für dein Studio."},
+{id:"massage-chair",name:"Massage-Wartesessel",price:52000,level:37,desc:"Ein besonders bequemer Sessel für deine Gäste."},
+{id:"deluxe-wash",name:"Deluxe-Waschbereich",price:60000,level:39,desc:"Ein hochwertiger Waschplatz mit Premium-Ausstattung."},
+{id:"barber-fridge",name:"Getränke-Kühlschrank",price:70000,level:41,desc:"Ein moderner Kühlschrank für den Gästebereich."},
+{id:"private-room",name:"Private VIP-Lounge",price:82000,level:43,desc:"Ein eigener exklusiver Bereich für VIP-Kunden."},
+{id:"designer-entrance",name:"Designer-Eingang",price:95000,level:45,desc:"Ein beeindruckender Eingang für deinen Barber-Shop."},
+{id:"golden-tools",name:"Goldenes Werkzeug-Set",price:115000,level:47,desc:"Ein komplettes Set im edlen Gold-Look."},
+{id:"penthouse-salon",name:"Penthouse-Salon",price:140000,level:50,desc:"Das ultimative Luxus-Upgrade für deinen Barber-Shop."}
 ];
 function loadShop(){try{const data=JSON.parse(localStorage.getItem(SHOP_KEY)||"null");if(!Array.isArray(data))return [...defaultShop];const merged=defaultShop.map(base=>data.find(saved=>saved.id===base.id)||base);return [...merged,...data.filter(saved=>!defaultShop.some(base=>base.id===saved.id))]}catch{return [...defaultShop]}}
 let shop=loadShop(),editingShopId=null;
