@@ -143,13 +143,36 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x26382c);
 const upgradeObjects=new THREE.Group();upgradeObjects.name="purchased-shop-upgrades";scene.add(upgradeObjects);
 function clearUpgradeObjects(){while(upgradeObjects.children.length){const o=upgradeObjects.children.pop();o.traverse?.(n=>{n.geometry?.dispose?.();if(Array.isArray(n.material))n.material.forEach(m=>m.dispose?.());else n.material?.dispose?.()});}}
-function applyPurchasedUpgrades(){clearUpgradeObjects();const ids=window.getOwnedBarberUpgrades?window.getOwnedBarberUpgrades():[];const addBlock=(x,y,z,w,h,d,color,rough=.7)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:rough}));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;upgradeObjects.add(m);return m};
- if(ids.includes("marble-floor")){const marble=new THREE.Mesh(new THREE.PlaneGeometry(11.7,9.7),new THREE.MeshStandardMaterial({color:0xe4e1dc,roughness:.22,metalness:.08}));marble.rotation.x=-Math.PI/2;marble.position.set(0,-.018,-.1);upgradeObjects.add(marble);const veinMat=new THREE.MeshStandardMaterial({color:0x9b9b99,roughness:.45});for(let i=0;i<13;i++){const vein=new THREE.Mesh(new THREE.BoxGeometry(5.5,.008,.018),veinMat);vein.position.set((i%3-1)*2.1,-.012,-3.6+Math.floor(i/3)*1.45);vein.rotation.y=(i%2?.18:-.12);upgradeObjects.add(vein)}}
- if(ids.includes("second-floor")){addBlock(0,3.05,-1.15,7.1,.16,2.1,0x76563a);addBlock(0,3.48,-.18,7.1,.12,.12,0xd7ad61);for(const x of [-3.35,-2.5,-1.65,-.8,0,.8,1.6,2.4,3.2])addBlock(x,3.27,-.18,.07,.5,.07,0xd7ad61);addBlock(-2.8,3.18,-1.15,.22,.28,1.75,0x34271e);addBlock(2.8,3.18,-1.15,.22,.28,1.75,0x34271e);}
+function applyPurchasedUpgrades(){
+ clearUpgradeObjects();
+ const ids=window.getOwnedBarberUpgrades?window.getOwnedBarberUpgrades():[];
+ const addBlock=(x,y,z,w,h,d,color,rough=.7)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:rough}));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;upgradeObjects.add(m);return m};
+ if(ids.includes("marble-floor")){
+  const marble=new THREE.Mesh(new THREE.PlaneGeometry(11.7,9.7),new THREE.MeshStandardMaterial({color:0xf0efec,roughness:.2,metalness:.04,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2}));
+  marble.rotation.x=-Math.PI/2;marble.position.set(0,-.005,-.1);upgradeObjects.add(marble);
+  const veinMat=new THREE.MeshStandardMaterial({color:0x777e84,roughness:.4});
+  for(let i=0;i<18;i++){const vein=new THREE.Mesh(new THREE.BoxGeometry(5.4,.012,.025),veinMat);vein.position.set((i%3-1)*2.05,.004,-3.8+Math.floor(i/3)*1.25);vein.rotation.y=(i%2?.2:-.15);upgradeObjects.add(vein)}
+ }
+ if(ids.includes("second-floor")){
+  addBlock(0,3.12,-.9,7.7,.2,2.5,0x9b7955);addBlock(0,3.24,-.9,7.5,.035,2.3,0xd9c7a4);
+  addBlock(0,3.55,.28,7.7,.14,.14,0xd7ad61);
+  for(const x of [-3.7,-2.8,-1.9,-1,0,.9,1.8,2.7,3.6])addBlock(x,3.38,.28,.075,.42,.075,0xd7ad61);
+  addBlock(-3.72,3.3,-.9,.18,.32,2.5,0x34271e);addBlock(3.72,3.3,-.9,.18,.32,2.5,0x34271e);
+  addBlock(-3.1,3.38,-1.15,.7,.5,.55,0x76563a);addBlock(3.05,3.38,-1.15,.7,.5,.55,0x76563a);
+ }
  if(ids.includes("coffee-bar")){addBlock(3.35,.72,-.55,1.15,.95,.62,0x34271e);addBlock(3.35,1.22,-.55,1.22,.08,.68,0x9a7951);addBlock(3.1,1.48,-.55,.18,.42,.18,0x252525);addBlock(3.52,1.43,-.55,.2,.3,.2,0xd7ad61)}
  if(ids.includes("wash-station")){addBlock(-2.55,.62,-.9,1.05,.48,.75,0x252d2b);const basin=new THREE.Mesh(new THREE.SphereGeometry(.48,24,16),new THREE.MeshStandardMaterial({color:0xd9e1df,metalness:.45,roughness:.2}));basin.scale.set(1,.35,.72);basin.position.set(-2.55,.96,-.9);upgradeObjects.add(basin)}
  if(ids.includes("champion-trophy")){const cup=new THREE.Mesh(new THREE.CylinderGeometry(.16,.24,.42,24),new THREE.MeshStandardMaterial({color:0xe6b83f,metalness:.75,roughness:.2}));cup.position.set(-3.15,1.62,2.15);upgradeObjects.add(cup);addBlock(-3.15,1.36,2.15,.48,.08,.38,0x34271e)}
  if(ids.includes("neon-sign")){const neon=new THREE.Mesh(new THREE.BoxGeometry(2.2,.36,.06),new THREE.MeshStandardMaterial({color:0x45d9ff,emissive:0x1688bb,emissiveIntensity:2}));neon.position.set(0,4.23,-1.91);upgradeObjects.add(neon)}
+ if(ids.includes("gold-mirror"))addBlock(0,2.55,-2.0,5.25,3.12,.08,0xd7ad61,.3);
+ if(ids.includes("waiting-sofa")){addBlock(3.35,.55,1.65,1.8,.35,.75,0x263e35);addBlock(3.35,.94,1.3,1.8,.65,.22,0x405348)}
+ if(ids.includes("second-chair")){addBlock(-1.9,.68,-.15,.85,1.05,.85,0x252b29);addBlock(-1.9,1.28,-.15,.95,.18,.95,0xd7ad61)}
+ if(ids.includes("gold-counter")){addBlock(-3.15,.62,2.15,1.9,1.12,.82,0x9d7839);addBlock(-3.15,1.22,2.15,2,.12,.9,0xe5c16d)}
+ if(ids.includes("luxury-lamps"))for(const x of [-2.8,0,2.8]){addBlock(x,3.65,-1.55,.07,.55,.07,0xd7ad61);addBlock(x,3.34,-1.55,.55,.2,.55,0xe5c16d)}
+ if(ids.includes("wall-decor")){addBlock(-3.5,2.8,-2.18,.85,.7,.08,0xd7ad61);addBlock(3.5,2.8,-2.18,.85,.7,.08,0xd7ad61)}
+ if(ids.includes("spa-room")){addBlock(2.75,.65,-1.15,1.5,.15,1.3,0x9d7839);addBlock(2.75,1.02,-1.15,1.25,.55,.95,0x405348)}
+ if(ids.includes("sound-system")){addBlock(-4,.85,-1.5,.3,1.3,.35,0x171b1b);addBlock(4,.85,-1.5,.3,1.3,.35,0x171b1b)}
+ if(ids.includes("golden-salon")){addBlock(0,.02,0,9,.035,8,0xd7ad61,.25);addBlock(0,4.1,-2.12,3,.18,.12,0xe6c66e)}
 }
 applyPurchasedUpgrades();window.addEventListener("barber-upgrades-changed",applyPurchasedUpgrades);
 const camera=new THREE.PerspectiveCamera(38,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,2.55,10.2);camera.lookAt(0,1.35,0);
