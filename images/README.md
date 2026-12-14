@@ -1,0 +1,1 @@
+Hier deine Bilder ablegen: shop.jpg, tools.jpg und styles.jpg. Die Dateinamen müssen zu den Bildpfaden in index.html passen.
