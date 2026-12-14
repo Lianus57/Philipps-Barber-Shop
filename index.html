@@ -59,6 +59,7 @@ const customers=[
 {name:"Elias",emoji:"👨🏼‍🦰",style:"Modern Crop",steps:["clipper","scissors","comb","scissors"]},
 {name:"Jay",emoji:"👨🏾",style:"Skin Fade",steps:["clipper","clipper","scissors","razor"]}
 ];
+const $=id=>document.getElementById(id);
 const labels={clipper:"Maschine",scissors:"Schere",comb:"Kamm",razor:"Rasierer"};
 let money=0,rep=0,level=1,index=0,step=0,selected="clipper",mistakes=0,order=[],activeUser=null;
 const ACCOUNT_KEY="philipps_barber_accounts_v1";
@@ -71,7 +72,6 @@ function updateAccountUI(){const a=!!activeUser;$("username").style.display=a?"n
 $("registerBtn").addEventListener("click",async()=>{const name=$("username").value.trim(),pw=$("password").value;if(!/^[a-zA-Z0-9_]{3,20}$/.test(name)||pw.length<8){$("accountStatus").textContent="Nutzername: 3–20 Zeichen (Buchstaben/Zahlen/_), Passwort: mindestens 8 Zeichen.";return}const a=accounts(),key=name.toLowerCase();if(a[key]){$("accountStatus").textContent="Dieser Nutzername ist bereits vergeben.";return}a[key]={username:name,passwordHash:await passwordHash(pw),save:null};localStorage.setItem(ACCOUNT_KEY,JSON.stringify(a));activeUser=key;loadGame();updateAccountUI();$("password").value=""});
 $("loginBtn").addEventListener("click",async()=>{const name=$("username").value.trim(),pw=$("password").value,a=accounts(),key=name.toLowerCase();if(!a[key]||a[key].passwordHash!==await passwordHash(pw)){$("accountStatus").textContent="Nutzername oder Passwort stimmt nicht.";return}activeUser=key;loadGame();updateAccountUI();$("password").value=""});
 $("logoutBtn").addEventListener("click",()=>{saveGame();activeUser=null;updateAccountUI();$("accountStatus").textContent="Abgemeldet. Melde dich an, um deinen Spielstand zu laden."});
-const $=id=>document.getElementById(id);
 function makeOrder(){order=[...customers].sort(()=>Math.random()-.5);index=0;showCustomer()}
 function showCustomer(){if(index>=order.length){order=[...customers].sort(()=>Math.random()-.5);index=0;level++;$("level").textContent=level}
 const c=order[index];step=0;mistakes=0;$("avatar").textContent=c.emoji;$("customerName").textContent=c.name+" ist im Stuhl";$("request").textContent="Wunsch: "+c.style;$("next").disabled=true;$("action").disabled=false;$("hint").textContent="Für diesen Style brauchst du: "+c.steps.map(x=>labels[x]).join(" → ");updateProgress();renderQueue();saveGame()}
