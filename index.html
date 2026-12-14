@@ -93,6 +93,46 @@ const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),mat(0x354b3a));floor.r
 const grid=new THREE.GridHelper(10,20,0x657a62,0x52654f);grid.position.y=-.025;scene.add(grid);
 function ball(parent,x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function limb(parent,a,b,r1,r2,material){const p=new THREE.Vector3(...a),q=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(q,p);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),16),material);m.position.copy(p).add(q).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;parent.add(m);return m}
+// Hochwertige Salon-Kulisse: Wand, Spiegel, Arbeitsplätze und warme Beleuchtung
+function block(parent,x,y,z,w,h,d,material,rx=0,ry=0,rz=0){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+ m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+}
+const wallMat=mat(0x26342b),wood=mat(0x76563a),darkWood=mat(0x34271e),mirrorMat=new THREE.MeshStandardMaterial({color:0x9eb7b4,metalness:.72,roughness:.16}),lampMat=new THREE.MeshStandardMaterial({color:0xf7d79a,emissive:0xd99b43,emissiveIntensity:1.15});
+block(scene,0,2.25,-2.35,9,4.6,.22,wallMat);
+block(scene,0,3.98,-2.19,8.7,.12,.16,wood);
+block(scene,0,.18,-2.19,8.7,.12,.16,wood);
+// Großer gerahmter Wandspiegel
+block(scene,0,2.55,-2.18,4.9,2.95,.13,darkWood);
+block(scene,0,2.57,-2.095,4.62,2.68,.035,mirrorMat);
+block(scene,0,3.96,-2.04,4.75,.055,.08,gold);
+for(const x of [-2.3,2.3])block(scene,x,2.55,-2.04,.055,2.85,.08,gold);
+// Regale mit Pflegeprodukten
+for(const x of [-3.35,3.35]){
+ block(scene,x,2.35,-1.92,1.05,.12,.48,wood);
+ block(scene,x,3.05,-1.92,1.05,.12,.48,wood);
+ for(let i=0;i<4;i++){
+  const bottle=mat([0x263e35,0x6e3e2d,0xb28a4c,0x293d53][i]);
+  block(scene,x-.36+i*.24,2.63,-1.88,.13,.42,.13,bottle);
+  block(scene,x-.36+i*.24,2.88,-1.88,.07,.08,.07,gold);
+ }
+}
+// Warmes Licht über den Stationen
+for(const x of [-2.8,0,2.8]){
+ const cord=block(scene,x,3.65,-1.55,.025,.55,.025,metal);
+ const shade=new THREE.Mesh(new THREE.CylinderGeometry(.28,.42,.22,24),darkWood);
+ shade.position.set(x,3.34,-1.55);scene.add(shade);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),lampMat);
+ bulb.position.set(x,3.2,-1.55);scene.add(bulb);
+ const glow=new THREE.PointLight(0xffd69a,1.15,5);glow.position.set(x,3.12,-1.5);scene.add(glow);
+}
+// Boden-Akzent und kleine Empfangs-/Werkzeugmöbel
+block(scene,-3.35,.48,-.55,1.05,.85,.58,darkWood);
+block(scene,-3.35,.93,-.55,1.12,.08,.64,wood);
+for(let i=0;i<3;i++)block(scene,-3.65+i*.3,.99,-.48,.13,.16,.13,gold);
+block(scene,3.35,.48,-.55,1.05,.85,.58,darkWood);
+block(scene,3.35,.93,-.55,1.12,.08,.64,wood);
+const sign=block(scene,0,4.25,-2.05,2.5,.38,.08,darkWood);
 function person({x=0,barber=false,skinColor=0xf0c6a5,hairColor=0x382a22,shirtColor=0x202723,seated=false}={}){
  const g=new THREE.Group();g.position.x=x;scene.add(g);
  const sk=mat(skinColor),hr=mat(hairColor),top=mat(shirtColor),trousers=mat(0x303b35);
